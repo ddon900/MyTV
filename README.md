@@ -1,10 +1,10 @@
 <div align="center">
-    <h1>我的电视</h1>
+    <h1>酒店直播</h1>
 <div align="center">
 
-![GitHub repo size](https://img.shields.io/github/repo-size/yaoxieyoulei/mytv-android)
-![GitHub Repo stars](https://img.shields.io/github/stars/yaoxieyoulei/mytv-android)
-![GitHub all releases](https://img.shields.io/github/downloads/yaoxieyoulei/mytv-android/total)
+![GitHub repo size](https://img.shields.io/github/repo-size/ddon900/MyTV)
+![GitHub Repo stars](https://img.shields.io/github/stars/ddon900/MyTV)
+![GitHub all releases](https://img.shields.io/github/downloads/ddon900/MyTV/total)
 
 </div>
     <p>使用Android原生开发的视频播放软件</p>
@@ -103,6 +103,12 @@
 - [x] 频道收藏
 - [x] 应用自定义设置
 
+
+## 赞赏
+
+维护不易，持续更新。扫码赞赏：
+
+<img src="./screenshots/mm_reward_qrcode.png" width="48%"/>
 
 ## 致谢
 

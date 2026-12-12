@@ -1,6 +1,7 @@
 package top.yogiczy.mytv.ui.screens.leanback.panel.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,8 @@ import top.yogiczy.mytv.data.entities.EpgProgrammeCurrent
 import top.yogiczy.mytv.data.entities.Iptv
 import top.yogiczy.mytv.ui.theme.LeanbackTheme
 import top.yogiczy.mytv.utils.isIPv6
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 @Composable
 fun LeanbackPanelIptvInfo(
@@ -56,9 +59,9 @@ fun LeanbackPanelIptvInfo(
                     val textModifier = Modifier
                         .background(
                             LocalContentColor.current.copy(alpha = 0.3f),
-                            MaterialTheme.shapes.extraSmall,
+                            RoundedCornerShape(50),
                         )
-                        .padding(vertical = 2.dp, horizontal = 4.dp)
+                        .padding(vertical = 2.dp, horizontal = 8.dp)
 
                     // 多线路标识
                     if (iptv.urlList.size > 1) {
@@ -81,14 +84,24 @@ fun LeanbackPanelIptvInfo(
             LocalTextStyle provides MaterialTheme.typography.bodyLarge,
             LocalContentColor provides LocalContentColor.current.copy(alpha = 0.8f),
         ) {
+            val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+            val now = currentProgrammes?.now
+            val next = currentProgrammes?.next
+
+            // 当前节目：时间区间 + 节目名（仿旧版「00:00~23:59 精彩节目」）
             Text(
-                text = "正在播放：${currentProgrammes?.now?.title ?: "无节目"}",
+                text = now?.let {
+                    "${timeFormat.format(it.startAt)}~${timeFormat.format(it.endAt)}  ${it.title}"
+                } ?: "暂无节目单",
                 maxLines = 1,
             )
-            Text(
-                text = "稍后播放：${currentProgrammes?.next?.title ?: "无节目"}",
-                maxLines = 1,
-            )
+            // 稍后节目
+            next?.let {
+                Text(
+                    text = "稍后 ${timeFormat.format(it.startAt)}  ${it.title}",
+                    maxLines = 1,
+                )
+            }
         }
     }
 }

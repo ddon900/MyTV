@@ -293,6 +293,10 @@ fun LeanbackMainContent(
                         urlIdx = it,
                     )
                 },
+                onOpenPanel = {
+                    mainContentState.isQuickPanelVisible = false
+                    mainContentState.isPanelVisible = true
+                },
                 onClearCache = {
                     settingsViewModel.iptvPlayableHostList = emptySet()
                     coroutineScope.launch {
@@ -325,7 +329,11 @@ fun LeanbackBackPressHandledArea(
 ) = Box(
     modifier = Modifier
         .onPreviewKeyEvent {
-            if (it.key == Key.Back && it.type == KeyEventType.KeyUp) {
+            // ESC(Key.Escape / KEYCODE_ESCAPE) 与返回键(Key.Back) 走同一套分级返回逻辑，
+            // 否则 ESC 会穿透到 Activity 触发默认 finish()，直接退回桌面而不是返回上一级
+            if ((it.key == Key.Back || it.key == Key.Escape)
+                && it.type == KeyEventType.KeyUp
+            ) {
                 onBackPressed()
                 true
             } else {

@@ -44,7 +44,9 @@ fun LeanbackSettingsCategoryListItem(
         selected = false,
         onClick = { },
         colors = ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
+            selectedContainerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
         ),
         headlineContent = {
             androidx.tv.material3.Text(text = headlineContent)

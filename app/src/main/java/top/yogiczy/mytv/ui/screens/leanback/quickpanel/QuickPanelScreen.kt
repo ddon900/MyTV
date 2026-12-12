@@ -2,6 +2,7 @@ package top.yogiczy.mytv.ui.screens.leanback.quickpanel
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,6 +53,7 @@ fun LeanbackQuickPanelScreen(
     videoPlayerAspectRatioProvider: () -> Float = { 16f / 9f },
     onChangeVideoPlayerAspectRatio: (Float) -> Unit = {},
     onIptvUrlIdxChange: (Int) -> Unit = {},
+    onOpenPanel: () -> Unit = {},
     onClearCache: () -> Unit = {},
     onMoreSettings: () -> Unit = {},
     onClose: () -> Unit = {},
@@ -106,6 +108,11 @@ fun LeanbackQuickPanelScreen(
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
+                    LeanbackQuickPanelButton(
+                        titleProvider = { "节目单" },
+                        onSelect = onOpenPanel,
+                    )
+
                     LeanbackQuickPanelActionMultipleChannels(
                         currentIptvProvider = currentIptvProvider,
                         currentIptvUrlIdxProvider = currentIptvUrlIdxProvider,
@@ -145,7 +152,7 @@ private fun LeanbackQuickPanelButton(
     androidx.tv.material3.Button(
         onClick = { },
         shape = ButtonDefaults.shape(
-            shape = MaterialTheme.shapes.small,
+            shape = RoundedCornerShape(50),
         ),
         modifier = modifier
             .focusRequester(focusRequester)

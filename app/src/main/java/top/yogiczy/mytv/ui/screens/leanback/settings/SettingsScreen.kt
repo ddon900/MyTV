@@ -2,6 +2,7 @@ package top.yogiczy.mytv.ui.screens.leanback.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -42,7 +43,14 @@ fun LeanbackSettingsScreen(
         modifier = modifier
             .fillMaxSize()
             .focusRequester(focusRequester)
-            .background(MaterialTheme.colorScheme.surface)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        androidx.compose.ui.graphics.Color(0xFF1B2B3D),
+                        androidx.compose.ui.graphics.Color(0xFF0E1826),
+                    ),
+                ),
+            )
             .padding(
                 top = childPadding.top + 20.dp,
                 bottom = childPadding.bottom,

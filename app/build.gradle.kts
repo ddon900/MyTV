@@ -19,11 +19,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "top.yogiczy.mytv"
+        applicationId = "com.Alang.HDtv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.4.4"
+        versionCode = 268
+        versionName = "2.6.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -32,6 +32,15 @@ android {
 
         ndk {
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
+        }
+    }
+
+    // APK 输出文件名：酒店直播-2.6.8.apk
+    applicationVariants.all {
+        outputs.all {
+            if (this is com.android.build.gradle.internal.api.BaseVariantOutputImpl) {
+                outputFileName = "酒店直播-${versionName}.apk"
+            }
         }
     }
 

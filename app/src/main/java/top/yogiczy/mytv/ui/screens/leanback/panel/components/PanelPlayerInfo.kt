@@ -1,9 +1,12 @@
 package top.yogiczy.mytv.ui.screens.leanback.panel.components
 
 import android.net.TrafficStats
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +35,7 @@ fun LeanbackPanelPlayerInfo(
         LocalTextStyle provides MaterialTheme.typography.bodyLarge,
         LocalContentColor provides MaterialTheme.colorScheme.onBackground
     ) {
-        Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PanelPlayerInfoResolution(
                 resolutionProvider = {
                     val metadata = metadataProvider()
@@ -51,11 +54,25 @@ private fun PanelPlayerInfoResolution(
     resolutionProvider: () -> Pair<Int, Int> = { 0 to 0 },
 ) {
     val resolution = resolutionProvider()
+    val quality = when {
+        resolution.second >= 2160 -> "4K"
+        resolution.second >= 1080 -> "FHD"
+        resolution.second >= 720 -> "HD"
+        resolution.second > 0 -> "SD"
+        else -> ""
+    }
 
-    Text(
-        text = "分辨率：${resolution.first}×${resolution.second}",
-        modifier = modifier,
-    )
+    if (quality.isNotEmpty()) {
+        Text(
+            text = quality,
+            modifier = modifier
+                .background(
+                    LocalContentColor.current.copy(alpha = 0.25f),
+                    RoundedCornerShape(50),
+                )
+                .padding(vertical = 2.dp, horizontal = 8.dp),
+        )
+    }
 }
 
 @Composable
@@ -63,10 +80,16 @@ private fun PanelPlayerInfoNetSpeed(
     modifier: Modifier = Modifier,
     netSpeed: Long = rememberNetSpeed(),
 ) {
+    val speedText = if (netSpeed < 1024 * 999) "${netSpeed / 1024}KB/s"
+    else "${DecimalFormat("#.#").format(netSpeed / 1024 / 1024f)}MB/s"
     Text(
-        text = if (netSpeed < 1024 * 999) "网速：${netSpeed / 1024}KB/s"
-        else "网速：${DecimalFormat("#.#").format(netSpeed / 1024 / 1024f)}MB/s",
-        modifier = modifier,
+        text = speedText,
+        modifier = modifier
+            .background(
+                LocalContentColor.current.copy(alpha = 0.25f),
+                RoundedCornerShape(50),
+            )
+            .padding(vertical = 2.dp, horizontal = 8.dp),
     )
 }
 
