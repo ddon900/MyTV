@@ -62,8 +62,6 @@
 
 | 项目 | 地址 / 说明 |
 | --- | --- |
-| 默认直播源 | `http://47.120.41.246:8025/vip/jar/zb.php` |
-| 备用直播源 | `https://gitee.com/ddon900/al/raw/master/jd.txt`（酒店源，设置页手动切换） |
 | 节目单（EPG） | `https://gitee.com/taksssss/tv/raw/main/epg/erw.xml.gz`（国内 Gitee 镜像，约 2 小时同步） |
 | 版本更新 | `https://gitee.com/api/v5/repos/ddon900/hdtv/releases/latest` |
 
@@ -127,5 +125,3 @@ http://<电视设备IP>:10481
 
 - [my-tv](https://github.com/lizongying/my-tv)
 - [参考设计稿](https://github.com/lizongying/my-tv/issues/594)
-- [IPV6直播源](https://github.com/zhumeng11/IPTV)
-- [live](https://github.com/fanmingming/live)
