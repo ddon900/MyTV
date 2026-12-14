@@ -14,6 +14,7 @@ import top.yogiczy.mytv.data.entities.EpgProgramme
 import top.yogiczy.mytv.data.entities.EpgProgrammeList
 import top.yogiczy.mytv.data.repositories.FileCacheRepository
 import top.yogiczy.mytv.data.repositories.epg.fetcher.EpgFetcher
+import top.yogiczy.mytv.data.utils.ChannelNameUtils
 import top.yogiczy.mytv.utils.Logger
 import java.io.StringReader
 import java.text.SimpleDateFormat
@@ -39,6 +40,7 @@ class EpgRepository : FileCacheRepository("epg.json") {
         parser.setInput(StringReader(xmlString))
 
         val epgMap = mutableMapOf<String, Epg>()
+        val normalizedChannels = filteredChannels.map(ChannelNameUtils::normalize).toSet()
 
         var eventType = parser.eventType
         while (eventType != XmlPullParser.END_DOCUMENT) {
@@ -49,7 +51,10 @@ class EpgRepository : FileCacheRepository("epg.json") {
                         parser.nextTag()
                         val channelName = parser.nextText()
 
-                        if (filteredChannels.isEmpty() || filteredChannels.contains(channelName)) {
+                        if (normalizedChannels.isEmpty() || normalizedChannels.contains(
+                                ChannelNameUtils.normalize(channelName)
+                            )
+                        ) {
                             epgMap[channelId] = Epg(channelName, EpgProgrammeList())
                         }
                     } else if (parser.name == "programme") {

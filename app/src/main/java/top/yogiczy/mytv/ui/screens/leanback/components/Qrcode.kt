@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.alexzhirkevich.qrose.options.QrBallShape
@@ -22,6 +23,7 @@ import io.github.alexzhirkevich.qrose.options.QrShapes
 import io.github.alexzhirkevich.qrose.options.circle
 import io.github.alexzhirkevich.qrose.options.roundCorners
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
+import top.yogiczy.mytv.R
 
 @Composable
 fun LeanbackQrcode(
@@ -73,6 +75,34 @@ fun LeanbackQrcodeDialog(
                     modifier = Modifier
                         .width(240.dp)
                         .height(240.dp),
+                )
+            },
+        )
+    }
+}
+
+/**
+ * 赞赏码弹窗（展示本地图片）
+ */
+@Composable
+fun LeanbackRewardDialog(
+    modifier: Modifier = Modifier,
+    showDialogProvider: () -> Boolean = { false },
+    onDismissRequest: () -> Unit = {},
+) {
+    if (showDialogProvider()) {
+        AlertDialog(
+            modifier = modifier,
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+            onDismissRequest = onDismissRequest,
+            confirmButton = {},
+            text = {
+                Image(
+                    painter = painterResource(R.drawable.mm_reward_qrcode),
+                    contentDescription = "赞赏码",
+                    modifier = Modifier
+                        .width(360.dp)
+                        .height(360.dp),
                 )
             },
         )

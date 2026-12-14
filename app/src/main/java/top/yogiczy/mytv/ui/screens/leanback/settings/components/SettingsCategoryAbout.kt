@@ -21,6 +21,7 @@ import androidx.tv.foundation.lazy.list.TvLazyColumn
 import androidx.tv.material3.Icon
 import top.yogiczy.mytv.data.utils.Constants
 import top.yogiczy.mytv.ui.screens.leanback.components.LeanbackQrcodeDialog
+import top.yogiczy.mytv.ui.screens.leanback.components.LeanbackRewardDialog
 import top.yogiczy.mytv.ui.theme.LeanbackTheme
 
 @Composable
@@ -74,6 +75,23 @@ fun LeanbackSettingsCategoryAbout(
                 description = "扫码前往代码仓库",
                 showDialogProvider = { showQrDialog },
                 onDismissRequest = { showQrDialog = false },
+            )
+        }
+
+        item {
+            var showRewardDialog by remember { mutableStateOf(false) }
+
+            LeanbackSettingsCategoryListItem(
+                headlineContent = "赞赏",
+                trailingContent = {
+                    androidx.tv.material3.Text("维护不易，持续更新")
+                },
+                onSelected = { showRewardDialog = true },
+            )
+
+            LeanbackRewardDialog(
+                showDialogProvider = { showRewardDialog },
+                onDismissRequest = { showRewardDialog = false },
             )
         }
     }
